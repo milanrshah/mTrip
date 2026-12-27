@@ -1,0 +1,242 @@
+{
+  "trip": {
+    "title": "Dublin, Ireland",
+    "city": "Dublin",
+    "theme": "#127a4a",
+    "center": [53.3455, -6.2650],
+    "zoom": 14
+  },
+
+  "googleMapsList": "",
+
+  "gettingAround": [
+    {
+      "title": "Airport Transfer",
+      "text": "An express coach or taxi gets you to the city centre in about 30 minutes."
+    },
+    {
+      "title": "Walking",
+      "text": "Dublin is a highly walkable city."
+    },
+    {
+      "title": "Public Transport",
+      "text": "Get a Leap Visitor Card at the airport for buses, the Luas tram and the DART."
+    },
+    {
+      "title": "Daylight",
+      "text": "Sunrise: 8:33am · Sunset: 4:37pm"
+    }
+  ],
+
+  "sightGroups": [
+    { "id": "centre", "label": "Around the River & Temple Bar" },
+    { "id": "south", "label": "South City" },
+    { "id": "north", "label": "North of the Liffey" },
+    { "id": "west", "label": "West: Smithfield, the Liberties & Kilmainham" },
+    { "id": "out", "label": "Further Out" },
+    { "id": "tours", "label": "Tours" },
+    { "id": "daytrip", "label": "Cliffs of Moher Day Trip" }
+  ],
+
+  "foodGroups": [
+    { "id": "breakfast", "label": "Breakfast" },
+    { "id": "spicebag", "label": "Spice Bags" },
+    { "id": "fish", "label": "Fish & Chips and Seafood" },
+    { "id": "dinner", "label": "Restaurants" },
+    { "id": "dessert", "label": "Dessert" },
+    { "id": "pubs", "label": "Pubs & Drinks" }
+  ],
+
+  "places": [
+    { "id": "hapenny", "kind": "sight", "group": "centre", "name": "Ha'penny Bridge", "lat": 53.3464, "lng": -6.2630, "why": "Dublin's iconic footbridge, right by the hotel." },
+    { "id": "templebar", "kind": "sight", "group": "centre", "name": "Temple Bar", "lat": 53.3455, "lng": -6.2643, "why": "Cobbled lanes, buskers and nightlife.", "tip": "Worth a wander, but drink elsewhere. It's the priciest pints in town." },
+    { "id": "castle", "kind": "sight", "group": "centre", "name": "Dublin Castle", "lat": 53.3429, "lng": -6.2674, "why": "The seat of British rule in Ireland until 1922." },
+    { "id": "christchurch", "kind": "sight", "group": "centre", "name": "Christ Church Cathedral", "lat": 53.3435, "lng": -6.2710, "why": "The medieval cathedral, dating from 1028, with a crypt." },
+
+    { "id": "trinity", "kind": "sight", "group": "south", "name": "Trinity College & Book of Kells", "lat": 53.3438, "lng": -6.2546, "why": "The 9th-century illuminated manuscript and the Long Room library.", "tip": "Book a time slot." },
+    { "id": "grafton", "kind": "sight", "group": "south", "name": "Grafton St & St Stephen's Green", "lat": 53.3395, "lng": -6.2598, "why": "The main shopping street, with the park at the top." },
+
+    { "id": "gpo", "kind": "sight", "group": "north", "name": "GPO Witness History", "lat": 53.3494, "lng": -6.2603, "why": "The 1916 Rising museum, inside the post office where the Rising started." },
+    { "id": "epic", "kind": "sight", "group": "north", "name": "EPIC, The Irish Emigration Museum", "lat": 53.3484, "lng": -6.2483, "why": "An interactive museum on the Irish diaspora. Good on a rainy day." },
+
+    { "id": "kilmainham", "kind": "sight", "group": "west", "name": "Kilmainham Gaol", "lat": 53.3419, "lng": -6.3097, "why": "Where the leaders of the 1916 Rising were executed. The best history stop in Dublin.", "tip": "Guided tours sell out, so book ahead." },
+    { "id": "storehouse", "kind": "sight", "group": "west", "name": "Guinness Storehouse", "lat": 53.3419, "lng": -6.2867, "why": "The Guinness museum, ending with a pint in the rooftop Gravity Bar.", "tip": "Book a time slot. \"Pour your own pint\" is a fun add-on." },
+    { "id": "jameson", "kind": "sight", "group": "west", "name": "Jameson Distillery Bow St.", "lat": 53.3484, "lng": -6.2774, "why": "The original 1780 Jameson distillery. The 45-minute Bow St. Experience includes a tasting of 3 whiskeys and a cocktail.", "tip": "From €26. Book ahead.", "url": "https://www.jamesonwhiskey.com/en/visit-our-distilleries/jameson-bow-street-distillery-tour/bow-st-experience/" },
+    { "id": "teeling", "kind": "sight", "group": "west", "name": "Teeling Whiskey Distillery", "lat": 53.3375, "lng": -6.2773, "why": "A working distillery, as an alternative to Jameson." },
+
+    { "id": "howth", "kind": "sight", "group": "out", "name": "Howth Cliff Walk", "lat": 53.3755, "lng": -6.0670, "why": "A loop of about 2 hours on sea cliffs above Dublin Bay. It's 30 minutes on the DART.", "tip": "Go around midday, before it gets dark." },
+    { "id": "glasnevin", "kind": "sight", "group": "out", "name": "Glasnevin Cemetery", "lat": 53.3710, "lng": -6.2770, "why": "Michael Collins and other independence figures are buried here, and the guided tours are great." },
+    { "id": "glendalough", "kind": "sight", "group": "out", "name": "Glendalough", "lat": 53.0106, "lng": -6.3297, "why": "Lakes, a monastic site and hikes in the Wicklow Mountains, about an hour away." },
+
+    { "id": "walk1916", "kind": "sight", "group": "tours", "name": "Easter Rising Free Walking Tour", "why": "A 2-hour tip-based tour on the 1916 Rising, starting at 3pm or 4pm. Book a free spot and bring cash to tip.", "url": "https://freetour.com/dublin/tag/historical" },
+    { "id": "walkyu", "kind": "sight", "group": "tours", "name": "Yellow Umbrella Free City Tour", "why": "A tip-based city highlights tour of about 3 hours, starting at 11:00 or 2:30.", "url": "https://freetour.com/dublin/tag/essential" },
+    { "id": "wildrover", "kind": "sight", "group": "tours", "name": "Wild Rover: Cliffs of Moher & Galway", "why": "A full day: 2 hours at the cliffs, the Burren, then a guided walk and free time in Galway. About 13 hours.", "url": "https://dodublin.ie/day-trips-from-dublin/wild-rover/cliffs-of-moher-tour" },
+
+    { "id": "moher", "kind": "sight", "group": "daytrip", "name": "Cliffs of Moher", "lat": 52.9715, "lng": -9.4309, "why": "Paved cliff-top paths in both directions from the visitor centre.", "tip": "Wear waterproof shoes. If there's a storm warning, move the tour to another day." },
+    { "id": "galway", "kind": "sight", "group": "daytrip", "name": "Galway Latin Quarter", "lat": 53.2715, "lng": -9.0536, "why": "Shop St, the Spanish Arch and pubs during the tour's free time." },
+
+    { "id": "lemon", "kind": "food", "group": "breakfast", "name": "Lemon Jelly Café", "lat": 53.3474, "lng": -6.2649, "why": "The full Irish breakfast, served all day, 2 minutes from the hotel.", "tip": "There can be a queue, but it moves fast." },
+
+    { "id": "xian", "kind": "food", "group": "spicebag", "name": "Xi'an Street Food (North Earl St)", "lat": 53.3497, "lng": -6.2588, "why": "The famous spice bag, around €9.50, and the biang biang noodles. Open late." },
+    { "id": "xian2", "kind": "food", "group": "spicebag", "name": "Xi'an Street Food (South Anne St)", "lat": 53.3411, "lng": -6.2596, "why": "The same spice bag, at the branch off Grafton St." },
+    { "id": "sansab", "kind": "food", "group": "spicebag", "name": "San Sab (Drumcondra)", "lat": 53.3775, "lng": -6.2575, "why": "A Thai-style spice bag that's often voted the best in Ireland.", "tip": "About 3 km north of the centre. Usually opens at 4pm, or 12:30 on Fri and Sat.", "url": "https://www.sansab.ie/" },
+
+    { "id": "fishshop", "kind": "food", "group": "fish", "name": "Fish Shop", "lat": 53.3478, "lng": -6.2828, "why": "Often called the best fish & chips in Ireland, with counter seats and a great wine list.", "tip": "Book it. About €22–24 a plate.", "url": "https://fish-shop.ie/" },
+    { "id": "burdocks", "kind": "food", "group": "fish", "name": "Leo Burdock's", "lat": 53.3425, "lng": -6.2709, "why": "Dublin's classic old-school chipper, for takeaway." },
+    { "id": "howthsea", "kind": "food", "group": "fish", "name": "Howth Harbour Seafood", "lat": 53.3893, "lng": -6.0662, "why": "Chowder, oysters and fish & chips along the pier, at Octopussy's, Beshoff Bros and others." },
+
+    { "id": "winding", "kind": "food", "group": "dinner", "name": "The Winding Stair", "lat": 53.3466, "lng": -6.2638, "why": "Modern Irish food above a bookshop, overlooking the Liffey.", "tip": "Book ahead." },
+    { "id": "boxty", "kind": "food", "group": "dinner", "name": "Gallagher's Boxty House", "lat": 53.3453, "lng": -6.2618, "why": "Boxty (potato pancakes), Irish stew and other comfort food." },
+    { "id": "chapterone", "kind": "food", "group": "dinner", "name": "Chapter One", "lat": 53.3534, "lng": -6.2643, "why": "A Michelin-starred splurge.", "tip": "Book weeks ahead." },
+    { "id": "doughbros", "kind": "food", "group": "dinner", "name": "Dough Bros (Galway)", "lat": 53.2730, "lng": -9.0565, "why": "Wood-fired pizza, if you're hungry during the Galway stop on the tour." },
+
+    { "id": "qot", "kind": "food", "group": "dessert", "name": "Queen of Tarts", "lat": 53.3441, "lng": -6.2670, "why": "Cakes, tarts and scones by Dublin Castle." },
+    { "id": "murphys", "kind": "food", "group": "dessert", "name": "Murphy's Ice Cream", "lat": 53.3427, "lng": -6.2613, "why": "The famous Dingle ice cream maker. Get the brown bread or sea salt." },
+    { "id": "butlers", "kind": "food", "group": "dessert", "name": "Butlers Chocolate Café", "lat": 53.3418, "lng": -6.2599, "why": "Hot chocolate with a free chocolate on the side." },
+    { "id": "petitparis", "kind": "food", "group": "dessert", "name": "Le Petit Parisien", "lat": 53.3428, "lng": -6.2620, "why": "A small French pâtisserie for éclairs and tarts." },
+    { "id": "sunbear", "kind": "food", "group": "dessert", "name": "Sun Bear Gelato", "lat": 53.3408, "lng": -6.2570, "why": "Gelato, crêpes and bubble waffles near Stephen's Green." },
+    { "id": "scoop", "kind": "food", "group": "dessert", "name": "Scoop", "lat": 53.3393, "lng": -6.2655, "why": "A colourful ice cream parlour." },
+    { "id": "whisk", "kind": "food", "group": "dessert", "name": "The Wooden Whisk", "lat": 53.3509, "lng": -6.2555, "why": "A dessert café near the Spire." },
+    { "id": "ginos", "kind": "food", "group": "dessert", "name": "Gino's Gelato", "lat": 53.3493, "lng": -6.2627, "why": "A Dublin gelato chain, 5 minutes from the hotel." },
+    { "id": "omg", "kind": "food", "group": "dessert", "name": "OMG Ice Cream (Howth)", "lat": 53.3890, "lng": -6.0676, "why": "Ice cream by the pier after the cliff walk." },
+
+    { "id": "mulligans", "kind": "food", "group": "pubs", "name": "Mulligan's", "lat": 53.3470, "lng": -6.2551, "why": "Often named the best pint of Guinness in Dublin." },
+    { "id": "palace", "kind": "food", "group": "pubs", "name": "The Palace Bar", "lat": 53.3459, "lng": -6.2590, "why": "A classic Victorian pub, without the Temple Bar prices." },
+    { "id": "brazen", "kind": "food", "group": "pubs", "name": "The Brazen Head", "lat": 53.3448, "lng": -6.2765, "why": "Claims to be Ireland's oldest pub." },
+    { "id": "cobble", "kind": "food", "group": "pubs", "name": "The Cobblestone", "lat": 53.3497, "lng": -6.2780, "why": "The best trad music session in Dublin, every night." },
+    { "id": "kehoes", "kind": "food", "group": "pubs", "name": "Kehoe's", "lat": 53.3412, "lng": -6.2592, "why": "A perfectly preserved Victorian pub with snugs." },
+    { "id": "longhall", "kind": "food", "group": "pubs", "name": "The Long Hall", "lat": 53.3418, "lng": -6.2652, "why": "A gorgeous 19th-century bar with a long mirrored counter." },
+    { "id": "gravediggers", "kind": "food", "group": "pubs", "name": "John Kavanagh (The Gravediggers)", "lat": 53.3700, "lng": -6.2752, "why": "A legendary pint, right next to Glasnevin Cemetery." }
+  ],
+
+  "days": [
+    {
+      "label": "Day 1",
+      "title": "Arrive & Get Your Bearings",
+      "note": "Keep it walkable while you're jet-lagged.",
+      "sights": [
+        {
+          "place": "walk1916",
+          "note": "Afternoon walking tour, about 2 hours. Or the Yellow Umbrella tour."
+        }
+      ],
+      "food": [
+        {
+          "place": "lemon",
+          "note": "Breakfast"
+        },
+        {
+          "place": "butlers",
+          "note": "Dessert"
+        },
+        {
+          "place": "winding",
+          "note": "Dinner"
+        },
+        {
+          "place": "palace",
+          "note": "Drinks"
+        }
+      ]
+    },
+    {
+      "label": "Day 2",
+      "title": "Cliffs of Moher",
+      "note": "If there's a storm, swap with Day 3.",
+      "sights": [
+        {
+          "place": "wildrover",
+          "note": "Full day, 6:55am to about 8pm. Covers the Cliffs of Moher and Galway."
+        }
+      ],
+      "food": [
+        {
+          "place": "xian",
+          "note": "Dinner"
+        },
+        {
+          "place": "brazen",
+          "note": "Drinks"
+        }
+      ]
+    },
+    {
+      "label": "Day 3",
+      "title": "History, Guinness & Whiskey",
+      "note": "One loop west of the hotel.",
+      "sights": [
+        {
+          "place": "kilmainham",
+          "note": "Morning. Book the first tour slot."
+        },
+        {
+          "place": "storehouse",
+          "note": "Midday"
+        },
+        {
+          "place": "jameson",
+          "note": "Afternoon"
+        }
+      ],
+      "food": [
+        {
+          "place": "qot",
+          "note": "Dessert"
+        },
+        {
+          "place": "fishshop",
+          "note": "Dinner"
+        },
+        {
+          "place": "cobble",
+          "note": "Drinks"
+        }
+      ]
+    },
+    {
+      "label": "Day 4",
+      "title": "Book of Kells & Howth",
+      "note": "Get to the coast while it's light.",
+      "sights": [
+        {
+          "place": "trinity",
+          "note": "Morning. Book the first slot."
+        },
+        {
+          "place": "howth",
+          "note": "Midday, while it's light. DART from Tara St or Connolly."
+        }
+      ],
+      "food": [
+        {
+          "place": "howthsea",
+          "note": "Lunch"
+        },
+        {
+          "place": "omg",
+          "note": "Dessert"
+        },
+        {
+          "place": "boxty",
+          "note": "Dinner"
+        },
+        {
+          "place": "kehoes",
+          "note": "Drinks"
+        }
+      ]
+    },
+    {
+      "label": "Day 5",
+      "title": "Head Home",
+      "note": "",
+      "sights": [],
+      "food": [
+        {
+          "place": "lemon",
+          "note": "Breakfast"
+        }
+      ]
+    }
+  ]
+}

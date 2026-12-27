@@ -1,0 +1,5 @@
+# Plaintext private trip files never get committed — only *.private.enc.json
+trips/*.private.json
+.DS_Store
+.idea/
+CLAUDE.md
