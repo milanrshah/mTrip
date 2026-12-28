@@ -2,11 +2,14 @@ import { decrypt } from './crypto.js';
 
 // ---------- Load trip ----------
 const cfg = await fetch('config.json').then(r => r.json()).catch(() => ({}));
-const TRIP = new URLSearchParams(location.search).get('trip') || cfg.defaultTrip || 'ireland';
-const T = await fetch(`trips/${TRIP}.json`).then(r => r.json());
-const byId = Object.fromEntries(T.places.map(p => [p.id, p]));
-document.title = T.trip.title;
-if (T.trip.theme) document.documentElement.style.setProperty('--green', T.trip.theme);
+// No ?trip= means the mTrip landing page, which lists the trips in config.json
+const TRIP = new URLSearchParams(location.search).get('trip');
+const T = TRIP && await fetch(`trips/${encodeURIComponent(TRIP)}.json`).then(r => r.json());
+const byId = T ? Object.fromEntries(T.places.map(p => [p.id, p])) : {};
+if (T?.trip.theme) {
+  document.documentElement.style.setProperty('--accent', T.trip.theme);
+  document.querySelector('meta[name=theme-color]').content = T.trip.theme;
+}
 
 const view = document.getElementById('view');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -23,11 +26,11 @@ async function unlock(pass) {
   priv = await decrypt(box, pass);   // throws on a wrong passphrase
   store.set('pass', pass);
 }
-const saved = store.get('pass');
+const saved = TRIP && store.get('pass');
 if (saved) { try { await unlock(saved); } catch { store.set('pass', null); } }
 
 // ---------- Links ----------
-const city = T.trip.city || '';
+const city = T?.trip.city || '';
 const apple = p => p.address
   ? `https://maps.apple.com/?address=${encodeURIComponent(p.address)}`
   : `https://maps.apple.com/?q=${encodeURIComponent(p.name)}&ll=${p.lat},${p.lng}`;
@@ -145,6 +148,39 @@ function setFilter(f) {
   for (const k of ['sight', 'food']) (f === 'all' || f === k) ? map.addLayer(layers[k]) : map.removeLayer(layers[k]);
 }
 
+function picker() {
+  document.body.classList.add('mtrip');
+  document.querySelector('.tabs').hidden = true;
+  view.innerHTML = `<section class="home landing"><h1>mTrip</h1><div class="world" id="world" aria-hidden="true"></div>
+    <div class="list trips">${(cfg.trips || []).map(t =>
+      `<a class="row" href="?trip=${encodeURIComponent(t.id)}"><span class="name">${esc(t.title)}</span>${chev}</a>`).join('')}</div></section>`;
+  worldMap();
+}
+
+// World map of countries; trip countries are highlighted and open their trip
+async function worldMap() {
+  const [geo] = await Promise.all([fetch('world.json').then(r => r.json()), loadLeaflet()]);
+  const tripOf = Object.fromEntries((cfg.trips || []).map(t => [t.country, t]));
+  const go = t => { location.search = `?trip=${encodeURIComponent(t.id)}`; };
+  const m = L.map('world', { zoomControl: false, attributionControl: false, zoomSnap: 0.25, scrollWheelZoom: false, maxBounds: [[-70, -200], [90, 200]] });
+  m.fitBounds([[-56, -170], [80, 190]]);
+  const pins = [];
+  L.geoJSON(geo, {
+    style: f => ({ className: tripOf[f.id] ? 'trip' : 'land' }),
+    interactive: true,
+    onEachFeature: (f, layer) => {
+      const t = tripOf[f.id];
+      if (!t) return layer.options.interactive = false;
+      layer.on('click', () => go(t));
+      // countries like Ireland are a few pixels wide at world zoom, so add a pin to tap
+      pins.push(L.circleMarker(layer.getBounds().getCenter(), { radius: 8, className: 'pin' })
+        .bindTooltip(esc(t.title), { permanent: true, direction: 'top', offset: [0, -8] })
+        .on('click', () => go(t)));
+    }
+  }).addTo(m);
+  pins.forEach(p => p.addTo(m));
+}
+
 // ---------- Router ----------
 const routes = {
   home, logistics, days,
@@ -183,4 +219,5 @@ document.addEventListener('submit', async e => {
   catch { document.getElementById('err').hidden = false; btn.textContent = 'Unlock'; btn.disabled = false; }
 });
 
-route();
+if (TRIP) { document.body.classList.add('trip'); document.querySelector('.tohome').hidden = false; }
+TRIP ? route() : picker();

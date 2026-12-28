@@ -1,5 +1,5 @@
 // Offline support: app shell cache-first, trip data network-first (so edits show up).
-const CACHE = 'trip-v10';
+const CACHE = 'trip-v16';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'crypto.js', 'config.json', 'manifest.webmanifest', 'icons/icon-192.png'];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));

@@ -1,1 +1,1 @@
-{ "defaultTrip": "ireland" }
+{ "trips": [{ "id": "ireland", "title": "Dublin, Ireland", "country": "IRL" }] }
